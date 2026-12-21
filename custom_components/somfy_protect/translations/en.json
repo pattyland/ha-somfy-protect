@@ -1,0 +1,63 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Somfy Protect account",
+        "data": {
+          "username": "Email address",
+          "password": "Password"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Sign in again",
+        "data": {
+          "username": "Email address",
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not connect to Somfy Protect.",
+      "invalid_auth": "Somfy Protect rejected the sign-in.",
+      "rate_limited": "Somfy Protect is limiting requests. Try again later."
+    },
+    "abort": {
+      "already_configured": "This Somfy Protect account is already configured.",
+      "already_in_progress": "This account is already being set up.",
+      "reauth_successful": "Somfy Protect sign-in updated.",
+      "wrong_account": "Sign in with the account used to set up this entry."
+    }
+  },
+  "entity": {
+    "cover": {
+      "privacy_shutter": {
+        "name": "Privacy shutter"
+      }
+    },
+    "sensor": {
+      "battery_level": {
+        "name": "Battery level"
+      },
+      "rlink_quality": {
+        "name": "Radio signal strength"
+      },
+      "rlink_quality_percent": {
+        "name": "Radio signal quality"
+      },
+      "lora_quality_percent": {
+        "name": "LoRa signal quality"
+      },
+      "wifi_level": {
+        "name": "Wi-Fi signal strength"
+      },
+      "wifi_level_percent": {
+        "name": "Wi-Fi signal quality"
+      }
+    }
+  },
+  "exceptions": {
+    "shutter_unconfirmed": {
+      "message": "Somfy has not confirmed the shutter position yet."
+    }
+  }
+}

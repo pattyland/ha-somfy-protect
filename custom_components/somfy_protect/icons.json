@@ -1,0 +1,9 @@
+{
+  "entity": {
+    "sensor": {
+      "rlink_quality_percent": {"default": "mdi:signal"},
+      "lora_quality_percent": {"default": "mdi:signal"},
+      "wifi_level_percent": {"default": "mdi:wifi"}
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Somfy-Protect-Konto",
+        "data": {
+          "username": "E-Mail-Adresse",
+          "password": "Passwort"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Erneut anmelden",
+        "data": {
+          "username": "E-Mail-Adresse",
+          "password": "Passwort"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Verbindung zu Somfy Protect fehlgeschlagen.",
+      "invalid_auth": "Somfy Protect hat die Anmeldung abgelehnt.",
+      "rate_limited": "Somfy Protect begrenzt die Anfragen. Versuche es später erneut."
+    },
+    "abort": {
+      "already_configured": "Dieses Somfy-Protect-Konto ist bereits eingerichtet.",
+      "already_in_progress": "Dieses Konto wird bereits eingerichtet.",
+      "reauth_successful": "Die Somfy-Protect-Anmeldung wurde aktualisiert.",
+      "wrong_account": "Melde dich mit dem Konto an, mit dem dieser Eintrag eingerichtet wurde."
+    }
+  },
+  "entity": {
+    "cover": {
+      "privacy_shutter": {
+        "name": "Sichtschutz"
+      }
+    },
+    "sensor": {
+      "battery_level": {
+        "name": "Batteriestand"
+      },
+      "rlink_quality": {
+        "name": "Funksignalstärke"
+      },
+      "rlink_quality_percent": {
+        "name": "Funksignalqualität"
+      },
+      "lora_quality_percent": {
+        "name": "LoRa-Signalqualität"
+      },
+      "wifi_level": {
+        "name": "WLAN-Signalstärke"
+      },
+      "wifi_level_percent": {
+        "name": "WLAN-Signalqualität"
+      }
+    }
+  },
+  "exceptions": {
+    "shutter_unconfirmed": {
+      "message": "Somfy hat die Position des Sichtschutzes noch nicht bestätigt."
+    }
+  }
+}
