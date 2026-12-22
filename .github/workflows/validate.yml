@@ -21,5 +21,3 @@ jobs:
       - uses: hacs/action@main
         with:
           category: integration
-          # Brand assets are not registered while the project is private.
-          ignore: brands
