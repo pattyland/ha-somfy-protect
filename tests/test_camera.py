@@ -66,9 +66,14 @@ async def test_still_preview_interval_and_live_guard(camera_entity, http, reques
     assert not requests(http, "POST", REFRESH_SNAPSHOT)
 
 
-async def test_webrtc_is_available_without_entry_option(camera_entity):
-    """Supported Somfy One cameras expose live video after regular setup."""
-    assert camera_entity.supported_features & CameraEntityFeature.STREAM
+@pytest.mark.parametrize(
+    ("model", "supported"),
+    [("Somfy One", True), ("Somfy Indoor Camera", True), ("Unlisted Camera", False)],
+)
+async def test_webrtc_is_available_without_entry_option(camera_entity, model, supported):
+    """Known camera models expose live video after regular setup."""
+    camera = SomfyCamera(camera_entity.coordinator, replace(camera_entity.device, model=model))
+    assert bool(camera.supported_features & CameraEntityFeature.STREAM) is supported
 
 
 @pytest.mark.parametrize(
