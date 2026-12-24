@@ -15,6 +15,8 @@ Control your alarm, manage camera privacy and check device health in Home Assist
 
 **Tested with Somfy One**, including live video with audio. Open the privacy shutter to watch live video.
 
+Live video is enabled for all cameras exposed by this integration, subject to the existing privacy and WebRTC checks. Playback on **Somfy Indoor Camera** has been reported working in Safari and Brave.
+
 ## Installation
 
 The Somfy Protect account you use with Home Assistant must have the **Owner** role in the Somfy Protect app. We recommend using a dedicated account.

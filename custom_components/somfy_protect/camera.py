@@ -51,8 +51,7 @@ class SomfyCamera(SomfyDeviceEntity, Camera):
         self._finished = asyncio.Event()
         self._removing = False
         self._session_id: str | None = None
-        if (device.model or "").casefold() == "somfy one":
-            self._attr_supported_features = CameraEntityFeature.STREAM
+        self._attr_supported_features = CameraEntityFeature.STREAM
 
     @property
     def is_on(self) -> bool:
