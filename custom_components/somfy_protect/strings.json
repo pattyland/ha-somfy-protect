@@ -29,6 +29,29 @@
     }
   },
   "entity": {
+    "button": {
+      "stop_alarm": {
+        "name": "Stop alarm"
+      },
+      "siren_smoke": {
+        "name": "Test smoke alarm"
+      },
+      "siren_alarm": {
+        "name": "Test siren"
+      },
+      "siren_arming": {
+        "name": "Test arming tone"
+      },
+      "siren_disarming": {
+        "name": "Test disarming tone"
+      },
+      "siren_intrusion": {
+        "name": "Test intrusion tone"
+      },
+      "siren_confirmation": {
+        "name": "Test confirmation tone"
+      }
+    },
     "cover": {
       "privacy_shutter": {
         "name": "Privacy shutter"

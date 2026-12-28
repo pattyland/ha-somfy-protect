@@ -20,7 +20,7 @@ async def async_get_config_entry_diagnostics(
         "site_count": len(data.sites),
         "device_count": len(data.devices),
         "snapshot_camera_count": sum(
-            device.camera and device.has_shutter for device in data.devices.values()
+            device.camera and device.has_shutter is not None for device in data.devices.values()
         ),
         "devices_reporting_connectivity": sum(
             device.online is not None for device in data.devices.values()

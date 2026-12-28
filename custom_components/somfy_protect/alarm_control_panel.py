@@ -36,7 +36,9 @@ class SomfyAlarm(SomfySiteEntity, AlarmControlPanelEntity):
     _attr_name = None
     _attr_code_arm_required = False
     _attr_supported_features = (
-        AlarmControlPanelEntityFeature.ARM_AWAY | AlarmControlPanelEntityFeature.ARM_NIGHT
+        AlarmControlPanelEntityFeature.ARM_AWAY
+        | AlarmControlPanelEntityFeature.ARM_NIGHT
+        | AlarmControlPanelEntityFeature.TRIGGER
     )
 
     def __init__(self, coordinator: SomfyCoordinator, site: Site) -> None:
@@ -59,6 +61,10 @@ class SomfyAlarm(SomfySiteEntity, AlarmControlPanelEntity):
     async def async_alarm_arm_night(self, code: str | None = None) -> None:
         """Enable Somfy's partial arming mode explicitly."""
         await self._async_set_security(SecurityLevel.PARTIAL)
+
+    async def async_alarm_trigger(self, code: str | None = None) -> None:
+        """Trigger the site panic alarm."""
+        await self.coordinator.async_command(self.coordinator.client.trigger_alarm(self.site_id))
 
     async def _async_set_security(self, level: SecurityLevel) -> None:
         await self.coordinator.async_command(

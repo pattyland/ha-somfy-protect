@@ -65,7 +65,9 @@ async def test_alarm_service_sends_one_security_command(hass, entry, http, servi
     assert alarm_id
     state = hass.states.get(alarm_id)
     assert state.attributes["supported_features"] == (
-        AlarmControlPanelEntityFeature.ARM_AWAY | AlarmControlPanelEntityFeature.ARM_NIGHT
+        AlarmControlPanelEntityFeature.ARM_AWAY
+        | AlarmControlPanelEntityFeature.ARM_NIGHT
+        | AlarmControlPanelEntityFeature.TRIGGER
     )
     url = f"{SITE}/{SITE_ID}/security"
     http.put(url, status=204)
@@ -75,6 +77,77 @@ async def test_alarm_service_sends_one_security_command(hass, entry, http, servi
     (call,) = requests(http, "PUT", url)
     assert call.kwargs["json"] == {"status": level}
     assert not any(method == "POST" for method, _ in http.requests)
+
+
+@pytest.mark.parametrize(
+    ("platform", "service", "scope", "method", "path", "payload"),
+    [
+        (
+            "alarm_control_panel",
+            "alarm_trigger",
+            f"site:{SITE_ID}:alarm",
+            "POST",
+            f"{SITE}/{SITE_ID}/panic",
+            {"type": "alarm"},
+        ),
+        (
+            "button",
+            "press",
+            f"site:{SITE_ID}:stop_alarm",
+            "PUT",
+            f"{SITE}/{SITE_ID}/alarm/stop",
+            {},
+        ),
+        (
+            "button",
+            "press",
+            f"{DEVICE_SCOPE}:siren_smoke",
+            "POST",
+            f"{DEVICE}/sound/smokeExtended",
+            {},
+        ),
+        ("button", "press", f"{DEVICE_SCOPE}:siren_alarm", "POST", f"{DEVICE}/sound/siren1s", {}),
+        ("button", "press", f"{DEVICE_SCOPE}:siren_arming", "POST", f"{DEVICE}/sound/armed", {}),
+        (
+            "button",
+            "press",
+            f"{DEVICE_SCOPE}:siren_disarming",
+            "POST",
+            f"{DEVICE}/sound/disarmed",
+            {},
+        ),
+        (
+            "button",
+            "press",
+            f"{DEVICE_SCOPE}:siren_intrusion",
+            "POST",
+            f"{DEVICE}/sound/intrusion",
+            {},
+        ),
+        ("button", "press", f"{DEVICE_SCOPE}:siren_confirmation", "POST", f"{DEVICE}/sound/ok", {}),
+    ],
+)
+@pytest.mark.parametrize("rate_limited", [False, True])
+async def test_alarm_and_siren_actions(
+    hass, entry, http, platform, service, scope, method, path, payload, rate_limited
+):
+    """Execute each native action once and respect a cloud rate limit."""
+    mock_inventory(http, model="Somfy One", repeat=True)
+    await setup_entry(hass, entry)
+    entity = er.async_get(hass).async_get_entity_id(platform, DOMAIN, f"{entry.unique_id}:{scope}")
+    assert entity
+    if rate_limited:
+        http.add(path, method=method, status=429, headers={"Retry-After": "120"})
+        with pytest.raises(HomeAssistantError):
+            await hass.services.async_call(platform, service, {"entity_id": entity}, blocking=True)
+        assert hass.states.get(entity).state == STATE_UNAVAILABLE
+        await hass.services.async_call(platform, service, {"entity_id": entity}, blocking=True)
+    else:
+        http.add(path, method=method, status=204)
+        await hass.services.async_call(platform, service, {"entity_id": entity}, blocking=True)
+    (call,) = requests(http, method, path)
+    assert call.kwargs["json"] == payload
+    assert not requests(http, "PUT", f"{SITE}/{SITE_ID}/security")
 
 
 async def test_refresh_persists_in_config_entry_and_reload_reuses_token(

@@ -9,13 +9,12 @@ Control your alarm, manage camera privacy and check device health in Home Assist
 
 ## Features
 
-- **Alarm** — Arm in Away or Night mode, or disarm.
-- **Cameras** — Open and close the privacy shutter on supported cameras.
+- **Alarm** — Arm in Away or Night mode, disarm, trigger the panic alarm with `alarm_control_panel.alarm_trigger`, or press **Stop alarm** to cancel it. Stopping an alarm is separate from changing the armed mode.
+- **Siren tests** — Devices that report siren support provide buttons for the available test sounds, including a one-second siren test.
+- **Cameras** — View snapshots and WebRTC live video on supported cameras, including cameras without a physical privacy shutter. Use the shutter cover on cameras that have one.
 - **Sensors** — Check connectivity, battery level and signal quality where available.
 
-**Tested with Somfy One**, including live video with audio. Open the privacy shutter to watch live video.
-
-Live video is enabled for all cameras exposed by this integration, subject to the existing privacy and WebRTC checks. Playback on **Somfy Indoor Camera** has been reported working in Safari and Brave.
+**Tested with Somfy One**, including live video with audio. Cameras with a privacy shutter must report it open before Home Assistant can show an image. Playback on **Somfy Indoor Camera** has been reported working in Safari and Brave.
 
 ## Installation
 

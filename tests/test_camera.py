@@ -13,7 +13,17 @@ from custom_components.somfy_protect.api import PlaybackEnd, ShutterState
 from custom_components.somfy_protect.camera import SomfyCamera
 from custom_components.somfy_protect.coordinator import SomfyCoordinator
 
-from .conftest import DEVICE, REFRESH_SNAPSHOT, SNAPSHOT, mock_inventory, mock_shutter, requests
+from .conftest import (
+    DEVICE,
+    DEVICE_PAYLOAD,
+    REFRESH_SNAPSHOT,
+    SITE,
+    SITE_PAYLOAD,
+    SNAPSHOT,
+    mock_inventory,
+    mock_shutter,
+    requests,
+)
 from .test_integration import setup_entry
 
 JPEG = b"\xff\xd8fixture-image\xff\xd9"
@@ -37,6 +47,25 @@ async def camera_entity(hass, entry, http):
     coordinator = entry.runtime_data
     device = next(iter(coordinator.data.devices.values()))
     return SomfyCamera(coordinator, device)
+
+
+async def test_shutterless_camera_can_show_an_image(hass, entry, http):
+    """Allow images for a camera whose lack of a shutter is confirmed."""
+    shutterless = {
+        **DEVICE_PAYLOAD,
+        "device_definition": {"type": "camera", "label": "Somfy Outdoor Camera"},
+        "status": {},
+    }
+    http.get(SITE, payload={"items": [SITE_PAYLOAD]})
+    http.get(f"{SITE}/{SITE_PAYLOAD['site_id']}", payload=SITE_PAYLOAD)
+    http.get(f"{SITE}/{SITE_PAYLOAD['site_id']}/device", payload={"items": [shutterless]})
+    await setup_entry(hass, entry)
+    coordinator = entry.runtime_data
+    camera_entity = SomfyCamera(coordinator, next(iter(coordinator.data.devices.values())))
+    http.get(DEVICE, payload=shutterless, repeat=True)
+    http.post(SNAPSHOT, body=JPEG, content_type="image/jpeg")
+    assert camera_entity.is_on
+    assert await camera_entity.async_camera_image() == JPEG
 
 
 @pytest.mark.parametrize(("requested", "effective"), [(0.01, 15.0), (60.0, 60.0)])

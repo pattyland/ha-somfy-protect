@@ -34,7 +34,7 @@ async def async_setup_entry(
         lambda data: (
             SomfyCamera(entry.runtime_data, device)
             for device in data.devices.values()
-            if device.camera and device.has_shutter
+            if device.camera
         ),
     )
 
@@ -55,9 +55,13 @@ class SomfyCamera(SomfyDeviceEntity, Camera):
 
     @property
     def is_on(self) -> bool:
-        """Stop the frontend preview while the shutter is closed or unknown."""
+        """Allow preview when the camera is online and its privacy state permits it."""
         device = self.device
-        return self.available and device is not None and device.shutter is ShutterState.OPEN
+        return (
+            self.available
+            and device is not None
+            and (device.has_shutter is False or device.shutter is ShutterState.OPEN)
+        )
 
     async def async_handle_async_webrtc_offer(
         self, offer_sdp: str, session_id: str, send_message: WebRTCSendMessage

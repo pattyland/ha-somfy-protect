@@ -29,6 +29,29 @@
     }
   },
   "entity": {
+    "button": {
+      "stop_alarm": {
+        "name": "Alarm stoppen"
+      },
+      "siren_smoke": {
+        "name": "Rauchalarm testen"
+      },
+      "siren_alarm": {
+        "name": "Sirene testen"
+      },
+      "siren_arming": {
+        "name": "Scharfschaltton testen"
+      },
+      "siren_disarming": {
+        "name": "Unscharfschaltton testen"
+      },
+      "siren_intrusion": {
+        "name": "Einbruchston testen"
+      },
+      "siren_confirmation": {
+        "name": "Bestätigungston testen"
+      }
+    },
     "cover": {
       "privacy_shutter": {
         "name": "Sichtschutz"

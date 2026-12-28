@@ -25,32 +25,35 @@ def mock_event_listener(monkeypatch):
 
 
 @pytest.mark.parametrize(
-    ("kind", "model", "has_shutter", "expected"),
+    ("kind", "model", "shutter_reported", "camera", "cover", "siren"),
     [
-        ("camera", "Somfy Indoor Camera", True, True),
-        ("allinone", "Somfy One", True, True),
-        ("camera", "Unlisted Camera", True, True),
-        ("camera", "Unlisted Camera", False, False),
-        ("sensor", "Unlisted Sensor", True, False),
+        ("camera", "Somfy Indoor Camera", True, True, True, False),
+        ("allinone", "Somfy One", True, True, True, True),
+        ("camera", "Unlisted Camera", True, True, True, False),
+        ("camera", "Unlisted Camera", False, True, False, False),
+        ("camera", "Somfy Outdoor Camera", False, True, False, False),
+        ("siren", "Unlisted Device", False, False, False, True),
+        ("sensor", "Unlisted Sensor", True, False, False, False),
     ],
 )
-async def test_camera_entities_follow_capabilities(
-    hass, entry, http, kind, model, has_shutter, expected
+async def test_entities_follow_capabilities(
+    hass, entry, http, kind, model, shutter_reported, camera, cover, siren
 ):
-    """Discover the same stable entities for supported camera families."""
+    """Discover entities from the library's device capabilities."""
     http.get(SITE, payload={"items": [SITE_PAYLOAD]})
     http.get(f"{SITE}/{SITE_ID}", payload=SITE_PAYLOAD)
     device = {
         **DEVICE_PAYLOAD,
         "device_definition": {"type": kind, "label": model},
-        "status": {"shutter_state": "opened"} if has_shutter else {},
+        "status": {"shutter_state": "opened"} if shutter_reported else {},
     }
     http.get(f"{SITE}/{SITE_ID}/device", payload={"items": [device]})
     await setup_entry(hass, entry)
     registry = er.async_get(hass)
-    for platform, key in (
-        (Platform.CAMERA, "camera"),
-        (Platform.COVER, "privacy_shutter"),
+    for platform, key, expected in (
+        (Platform.CAMERA, "camera", camera),
+        (Platform.COVER, "privacy_shutter", cover),
+        (Platform.BUTTON, "siren_alarm", siren),
     ):
         entity = registry.async_get_entity_id(
             platform, DOMAIN, f"{entry.unique_id}:{DEVICE_SCOPE}:{key}"
@@ -91,9 +94,5 @@ async def test_radio_quality_requires_reported_metric(hass, entry, http, status,
         Platform.SENSOR, DOMAIN, f"{entry.unique_id}:{DEVICE_SCOPE}:rlink_quality_percent"
     )
     assert bool(entity) is expected
-    assert not any(
-        item.domain == "button"
-        for item in er.async_entries_for_config_entry(er.async_get(hass), entry.entry_id)
-    )
     if expected:
         assert hass.states.get(entity).state == "0"
