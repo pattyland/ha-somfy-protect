@@ -18,7 +18,7 @@ positive and negative fixtures when supporting another device family.
 Use a fresh Python 3.14 virtual environment from the repository root.
 
 ```sh
-python -m pip install -r requirements-test.txt "somfy-protect-api[webrtc]==0.4.2.dev23"
+python -m pip install -r requirements-test.txt "somfy-protect-api[webrtc]==0.4.1"
 python tools/check_dependency.py
 ruff check .
 ruff format --check .
