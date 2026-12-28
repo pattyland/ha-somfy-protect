@@ -9,8 +9,8 @@ Control your alarm, manage camera privacy and check device health in Home Assist
 
 ## Features
 
-- **Alarm** — Arm in Away or Night mode, disarm, trigger the panic alarm with `alarm_control_panel.alarm_trigger`, or press **Stop alarm** to cancel it. Stopping an alarm is separate from changing the armed mode.
-- **Siren tests** — Devices that report siren support provide buttons for the available test sounds, including a one-second siren test.
+- **Alarm** — Arm in Away or Night mode, disarm, trigger the panic alarm with **Trigger alarm** or `alarm_control_panel.alarm_trigger`, or press **Stop alarm** to cancel it. Stopping an alarm is separate from changing the armed mode.
+- **Siren tests** — Devices that report siren support provide diagnostic buttons for the available test sounds, including a one-second siren test. Enable the individual buttons in the entity settings to use them.
 - **Cameras** — View snapshots and WebRTC live video on supported cameras, including cameras without a physical privacy shutter. Use the shutter cover on cameras that have one.
 - **Sensors** — Check connectivity, battery level and signal quality where available.
 

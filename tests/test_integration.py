@@ -4,6 +4,7 @@ import time
 
 import pytest
 from homeassistant.components.alarm_control_panel import AlarmControlPanelEntityFeature
+from homeassistant.components.cover import CoverEntityFeature
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.const import STATE_UNAVAILABLE, Platform
 from homeassistant.exceptions import HomeAssistantError
@@ -93,6 +94,14 @@ async def test_alarm_service_sends_one_security_command(hass, entry, http, servi
         (
             "button",
             "press",
+            f"site:{SITE_ID}:trigger_alarm",
+            "POST",
+            f"{SITE}/{SITE_ID}/panic",
+            {"type": "alarm"},
+        ),
+        (
+            "button",
+            "press",
             f"site:{SITE_ID}:stop_alarm",
             "PUT",
             f"{SITE}/{SITE_ID}/alarm/stop",
@@ -133,8 +142,13 @@ async def test_alarm_and_siren_actions(
 ):
     """Execute each native action once and respect a cloud rate limit."""
     mock_inventory(http, model="Somfy One", repeat=True)
+    registry = er.async_get(hass)
+    unique_id = f"{entry.unique_id}:{scope}"
+    if scope.startswith("device:"):
+        # Existing opt-in registry entries remain enabled when adding the entity.
+        registry.async_get_or_create(platform, DOMAIN, unique_id, config_entry=entry)
     await setup_entry(hass, entry)
-    entity = er.async_get(hass).async_get_entity_id(platform, DOMAIN, f"{entry.unique_id}:{scope}")
+    entity = registry.async_get_entity_id(platform, DOMAIN, unique_id)
     assert entity
     if rate_limited:
         http.add(path, method=method, status=429, headers={"Retry-After": "120"})
@@ -240,7 +254,12 @@ async def test_open_shutter_uses_one_command_and_bounded_confirmation(
         with pytest.raises(HomeAssistantError) as error:
             await open_cover()
         assert error.value.translation_key == "shutter_unconfirmed"
-    assert hass.states.get(entity_id).state == ("open" if confirmed else "closed")
+    state = hass.states.get(entity_id)
+    assert state.state == ("open" if confirmed else "closed")
+    assert state.attributes["current_position"] == (100 if confirmed else 0)
+    assert state.attributes["supported_features"] == (
+        CoverEntityFeature.OPEN | CoverEntityFeature.CLOSE
+    )
     assert [call.kwargs["json"] for call in requests(http, "POST", f"{DEVICE}/action")] == [
         {"action": "shutter_open"}
     ]

@@ -3,10 +3,11 @@
 from unittest.mock import Mock
 
 import pytest
-from homeassistant.const import Platform
+from homeassistant.const import EntityCategory, Platform
 from homeassistant.helpers import entity_registry as er
 
 from custom_components.somfy_protect import async_migrate_entry
+from custom_components.somfy_protect.api import SirenSound
 from custom_components.somfy_protect.const import DOMAIN
 from custom_components.somfy_protect.coordinator import SomfyCoordinator
 
@@ -53,12 +54,21 @@ async def test_entities_follow_capabilities(
     for platform, key, expected in (
         (Platform.CAMERA, "camera", camera),
         (Platform.COVER, "privacy_shutter", cover),
-        (Platform.BUTTON, "siren_alarm", siren),
     ):
         entity = registry.async_get_entity_id(
             platform, DOMAIN, f"{entry.unique_id}:{DEVICE_SCOPE}:{key}"
         )
         assert bool(entity) is expected
+    for sound in SirenSound:
+        entity_id = registry.async_get_entity_id(
+            Platform.BUTTON, DOMAIN, f"{entry.unique_id}:{DEVICE_SCOPE}:siren_{sound.name.lower()}"
+        )
+        assert bool(entity_id) is siren
+        if entity_id is not None:
+            entity = registry.async_get(entity_id)
+            assert entity.entity_category is EntityCategory.DIAGNOSTIC
+            assert entity.disabled_by is er.RegistryEntryDisabler.INTEGRATION
+            assert hass.states.get(entity_id) is None
     assert not requests(http, "POST", SNAPSHOT)
 
 

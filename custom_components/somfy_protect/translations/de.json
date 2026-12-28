@@ -30,6 +30,9 @@
   },
   "entity": {
     "button": {
+      "trigger_alarm": {
+        "name": "Alarm auslösen"
+      },
       "stop_alarm": {
         "name": "Alarm stoppen"
       },

@@ -47,6 +47,13 @@ class SomfyPrivacyShutter(SomfyDeviceEntity, CoverEntity):
             return device.shutter is ShutterState.CLOSED
         return None
 
+    @property
+    def current_cover_position(self) -> int | None:
+        """Expose confirmed end positions to native Home Assistant controls."""
+        if (closed := self.is_closed) is None:
+            return None
+        return 0 if closed else 100
+
     async def async_open_cover(self, **kwargs: Any) -> None:
         """Open the privacy shutter explicitly."""
         await self._async_set_shutter(closed=False)
