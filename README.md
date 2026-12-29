@@ -16,10 +16,10 @@ Control your alarm, manage camera privacy and check device health in Home Assist
 
 ## Tested devices
 
-| Device | Alarm control | Panic alarm | Live video | Privacy shutter | Siren tests |
-| --- | :---: | :---: | :---: | :---: | :---: |
-| Somfy One | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Somfy Indoor Camera | | | ✅ | | N/A |
+| Device | Alarm | Live video | Privacy shutter | Siren tests |
+| --- | :---: | :---: | :---: | :---: |
+| Somfy One | ✅ | ✅ | ✅ | ✅ |
+| Somfy Indoor Camera | N/A | ✅ | | N/A |
 
 ✅ Confirmed working · N/A Not applicable · Empty cells: not yet verified.
 
