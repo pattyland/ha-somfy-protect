@@ -14,7 +14,16 @@ Control your alarm, manage camera privacy and check device health in Home Assist
 - **Cameras** — View snapshots and WebRTC live video on supported cameras, including cameras without a physical privacy shutter. Use the shutter cover on cameras that have one.
 - **Sensors** — Check connectivity, battery level and signal quality where available.
 
-**Tested with Somfy One**, including live video with audio. Cameras with a privacy shutter must report it open before Home Assistant can show an image. Playback on **Somfy Indoor Camera** has been reported working in Safari and Brave.
+## Tested devices
+
+| Device | Alarm control | Panic alarm | Live video | Privacy shutter | Siren tests |
+| --- | :---: | :---: | :---: | :---: | :---: |
+| Somfy One | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Somfy Indoor Camera | | | ✅ | | N/A |
+
+✅ Confirmed working · N/A Not applicable · Empty cells: not yet verified.
+
+Other devices and features may also work. Feedback from users with additional Somfy Protect devices is welcome!
 
 ## Installation
 
