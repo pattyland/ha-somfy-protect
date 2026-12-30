@@ -45,4 +45,10 @@ Your account must have the **Owner** role in the Somfy Protect app. We recommend
 
 This integration is built on [somfy-protect-api](https://github.com/Minims/somfy-protect-api) by [Minims](https://github.com/Minims). Thanks for the great collaboration!
 
+## Disclaimer
+
+This is an unofficial integration and is not affiliated with, endorsed by, or supported by Somfy.
+
+Somfy and Somfy Protect are trademarks of their respective owners.
+
 [License](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md)
