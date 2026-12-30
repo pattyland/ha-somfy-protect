@@ -27,13 +27,15 @@ Other devices and features may also work. Feedback from users with additional So
 
 ## Installation
 
-The Somfy Protect account you use with Home Assistant must have the **Owner** role in the Somfy Protect app. We recommend using a dedicated account.
+Somfy Protect is available in the Home Assistant Marketplace.
 
 [![Open the repository in Home Assistant Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=pattyland&repository=ha-somfy-protect&category=integration)
 
-1. Open the repository using the button above. If it’s missing from the public catalog, Home Assistant Marketplace will offer to add it as a custom repository.
-2. Install **Somfy Protect**.
-3. [Set up Somfy Protect](https://my.home-assistant.io/redirect/config_flow_start/?domain=somfy_protect) and sign in with your Somfy Protect account.
+1. Open Somfy Protect using the button above.
+2. Select **Install**.
+3. Sign in with your Somfy Protect account.
+
+Your account must have the **Owner** role in the Somfy Protect app. We recommend using a dedicated account.
 
 ## Support
 
