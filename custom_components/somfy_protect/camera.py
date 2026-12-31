@@ -4,9 +4,11 @@ import asyncio
 import logging
 
 from aiohttp import web
+from aiortc import RTCIceServer
 from homeassistant.components.camera import Camera, CameraEntityFeature
 from homeassistant.components.camera.entity import async_get_still_stream
 from homeassistant.components.camera.webrtc import WebRTCAnswer, WebRTCError, WebRTCSendMessage
+from homeassistant.components.web_rtc import async_get_ice_servers
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from webrtc_models import RTCIceCandidateInit
@@ -78,7 +80,14 @@ class SomfyCamera(SomfyDeviceEntity, Camera):
             send_message(WebRTCError("stream_unavailable", "Live stream unavailable"))
             return
 
-        playback = Playback()
+        playback = Playback(
+            viewer_ice_servers=[
+                RTCIceServer(
+                    urls=server.urls, username=server.username, credential=server.credential
+                )
+                for server in async_get_ice_servers(self.hass)
+            ]
+        )
         self._playback = playback
         self._session_id = session_id
 

@@ -5,9 +5,11 @@ from dataclasses import replace
 from unittest.mock import AsyncMock, Mock, patch
 
 import pytest
+from aiortc import RTCIceServer
 from homeassistant.components.camera import CameraEntityFeature
 from homeassistant.components.camera.webrtc import WebRTCAnswer, WebRTCError
 from homeassistant.exceptions import HomeAssistantError
+from webrtc_models import RTCIceServer as HomeAssistantIceServer
 
 from custom_components.somfy_protect.api import PlaybackEnd, ShutterState
 from custom_components.somfy_protect.camera import SomfyCamera
@@ -46,7 +48,9 @@ async def camera_entity(hass, entry, http):
     await setup_entry(hass, entry)
     coordinator = entry.runtime_data
     device = next(iter(coordinator.data.devices.values()))
-    return SomfyCamera(coordinator, device)
+    camera = SomfyCamera(coordinator, device)
+    camera.hass = hass
+    return camera
 
 
 async def test_shutterless_camera_can_show_an_image(hass, entry, http):
@@ -100,6 +104,28 @@ async def test_webrtc_is_available_without_model_filter(camera_entity, model):
     """Discovered cameras expose live video regardless of their model label."""
     camera = SomfyCamera(camera_entity.coordinator, replace(camera_entity.device, model=model))
     assert camera.supported_features & CameraEntityFeature.STREAM
+
+
+async def test_webrtc_passes_home_assistant_ice_servers(hass, camera_entity):
+    """Pass Home Assistant's ICE URLs and TURN credentials to the viewer."""
+    stun_urls = ["stun:fixture.invalid:3478", "stun:fixture.invalid:80"]
+    turn_url = "turn:fixture.invalid:3478"
+    hass.config.webrtc.ice_servers = [
+        HomeAssistantIceServer(urls=stun_urls),
+        HomeAssistantIceServer(
+            urls=turn_url, username="fixture-user", credential="fixture-credential"
+        ),
+    ]
+    with patch("custom_components.somfy_protect.camera.Playback") as factory:
+        factory.return_value.run = AsyncMock(return_value=PlaybackEnd.VIEWER_DISCONNECTED)
+        await camera_entity.async_handle_async_webrtc_offer("offer", "session", Mock())
+
+    factory.assert_called_once_with(
+        viewer_ice_servers=[
+            RTCIceServer(urls=stun_urls),
+            RTCIceServer(urls=turn_url, username="fixture-user", credential="fixture-credential"),
+        ]
+    )
 
 
 @pytest.mark.parametrize(
