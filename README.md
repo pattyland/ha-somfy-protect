@@ -3,6 +3,10 @@
 # Somfy Protect for Home Assistant
 
 ![Beta](https://img.shields.io/badge/status-beta-orange)
+[![Release](https://img.shields.io/github/v/release/pattyland/ha-somfy-protect)](https://github.com/pattyland/ha-somfy-protect/releases/latest)
+[![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2026.11%2B-41BDF5?logo=homeassistant&logoColor=white)](https://www.home-assistant.io/)
+[![Marketplace](https://img.shields.io/badge/Marketplace-available-41BDF5?logo=homeassistant&logoColor=white)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=pattyland&repository=ha-somfy-protect&category=integration)
+[![Installations](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fanalytics.home-assistant.io%2Fcustom_integrations.json&query=%24.somfy_protect.total&label=installations&color=41BDF5&logo=homeassistant&logoColor=white)](https://analytics.home-assistant.io/)
 [![License GPL-3.0-only](https://img.shields.io/badge/license-GPL--3.0--only-blue)](LICENSE)
 
 Control your alarm, manage camera privacy and check device health in Home Assistant through the Somfy Protect cloud.
