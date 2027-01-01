@@ -1,4 +1,4 @@
-pytest-homeassistant==2026.12.1
+pytest-homeassistant==2026.12.4
 aioresponses==0.7.9
 # Home Assistant camera tests import TurboJPEG; it also supplies NumPy.
 PyTurboJPEG
