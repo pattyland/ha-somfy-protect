@@ -1,10 +1,6 @@
-pytest-homeassistant==2026.12.1
+pytest-homeassistant==2026.12.4
 aioresponses==0.7.9
 # Home Assistant camera tests import TurboJPEG; it also supplies NumPy.
 PyTurboJPEG
 ruff==0.17.8
 mypy==2.5.0
-
-# pytest-homeassistant 2026.12.1 patches habluetooth.util.recover_adapter;
-# habluetooth 10.0.1 no longer provides that attribute.
-habluetooth==9.0.0
